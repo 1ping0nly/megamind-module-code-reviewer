@@ -1,0 +1,38 @@
+name: code-reviewer
+version: 0.1.0
+description: Reviews module PRs for manifest compliance, code quality, and platform conventions
+
+tags: [development, review, quality]
+
+parameters:
+  - key: github_repo
+    label: GitHub Repository
+    type: text
+    required: true
+    default: "1ping0nly/megamind-modules"
+    description: GitHub org/repo to watch for PRs
+
+agent:
+  systemPrompt: prompts/system.md
+  model: claude-sonnet-4-20250514
+  maxTurns: 30
+  maxCostUsd: 1.00
+  mcpServers: [memory]
+  allowedTools:
+    - Bash
+    - Read
+    - Write
+    - Edit
+
+  session:
+    persistence: true
+    maxHistory: 20
+
+skills:
+  - name: review-prs
+    description: Review open PRs for manifest compliance, code quality, and conventions
+    prompt: prompts/skills/review-prs.md
+    triggers:
+      - type: cron
+        expression: "*/10 * * * *"
+      - type: manual
