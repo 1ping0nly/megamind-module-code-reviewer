@@ -36,3 +36,13 @@ skills:
       - type: cron
         expression: "*/10 * * * *"
       - type: manual
+
+capabilities:
+  - skill: review-prs
+    visibility: tenant
+    inputSchema:
+      type: object
+      properties:
+        request:
+          type: string
+          description: "What to review — PR number, repo, or general review request"
